@@ -247,8 +247,7 @@ if (!almostEqual(m_A(0, j), -initialCoords(1, j)) || !almostEqual(m_A(1,
 j), initialCoords(0, j)))
 {
 cout << "Failed mapping: ";
-cout << "(" << initialCoords(0, j) << ", " << initialCoords(1, j) << ")
-==> (" << m_A(0, j) << ", " << m_A(1, j) << ")" << endl;
+cout << "(" << initialCoords(0, j) << ", " << initialCoords(1, j) << ") ==> (" << m_A(0, j) << ", " << m_A(1, j) << ")" << endl;
 rotationPassed = false;
 }
 }
@@ -271,8 +270,7 @@ if (!almostEqual(m_A(0, j), 0.5 * initialCoords(0,j)) || !
 almostEqual(m_A(1, j), 0.5 * initialCoords(1, j)))
 {
 cout << "Failed mapping: ";
-cout << "(" << initialCoords(0, j) << ", " << initialCoords(1, j) << ")
-==> (" << m_A(0, j) << ", " << m_A(1, j) << ")" << endl;
+cout << "(" << initialCoords(0, j) << ", " << initialCoords(1, j) << ") ==> (" << m_A(0, j) << ", " << m_A(1, j) << ")" << endl;
 scalePassed = false;
 }
 }
@@ -295,8 +293,7 @@ if (!almostEqual(m_A(0, j), 10 + initialCoords(0, j)) || !
 almostEqual(m_A(1, j), 5 + initialCoords(1, j)))
 {
 cout << "Failed mapping: ";
-cout << "(" << initialCoords(0, j) << ", " << initialCoords(1, j) << ")
-==> (" << m_A(0, j) << ", " << m_A(1, j) << ")" << endl;
+cout << "(" << initialCoords(0, j) << ", " << initialCoords(1, j) << ") ==> (" << m_A(0, j) << ", " << m_A(1, j) << ")" << endl;
 translatePassed = false;
 }
 }
