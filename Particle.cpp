@@ -73,6 +73,10 @@ Particle::Particle(RenderTarget& target,
 void Particle::update(float dt)
 {
     m_ttl -= dt;
+  // color fade extra credit 
+  sf::Color color = getFillColor();
+    color.a = static_cast<sf::Uint8>(255 * (m_ttl / INITIAL_TTL));
+    setFillColor(color);
 
     rotate(dt * m_radiansPerSec);
 
