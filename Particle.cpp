@@ -82,7 +82,7 @@ if (fade < 0)
 }
 
 m_color1.a = static_cast<sf::Uint8>(255 * fade);
-m_color2.a = static_cast<sf::Uint8>(255 * fade)
+m_color2.a = static_cast<sf::Uint8>(255 * fade);
 
     rotate(dt * m_radiansPerSec);
 
