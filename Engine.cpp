@@ -1,14 +1,38 @@
 #include "Engine.h"
-#include <ctime>
-#include <iostream>
+
+
 
 Engine::Engine()
 {
-    srand(time(nullptr));
+    m_Window.create(VideoMode::getDesktopMode(), "Particle Engine");
+}
 
-    m_Window.create(
-        VideoMode::getDesktopMode(),
-        "Particles");
+void Engine::run()
+{
+    Clock clock;
+   
+    cout << "Starting Particle unit tests..." << endl;
+    Particle p(m_Window, 4, { (int)m_Window.getSize().x / 2, (int)m_Window.getSize().y / 2 });
+    p.unitTests();
+    cout << "Unit tests complete.  Starting engine..." << endl;
+
+    while (m_Window.isOpen())
+    {
+        // Restart clock
+        Time dt = clock.restart();
+
+        // Convert time to seconds
+        float dtAsSeconds = dt.asSeconds();
+
+        // Handle user input
+        input();
+
+        // Update particle positions and movement
+        update(dtAsSeconds);
+
+        // Draw everything
+        draw();
+    }
 }
 
 void Engine::input()
@@ -17,97 +41,66 @@ void Engine::input()
 
     while (m_Window.pollEvent(event))
     {
+        // Handle window close button
         if (event.type == Event::Closed)
         {
             m_Window.close();
         }
 
-        if (event.type == Event::KeyPressed &&
-            event.key.code == Keyboard::Escape)
+        // Handle Escape key
+        if (event.type == Event::KeyPressed)
         {
-            m_Window.close();
+            if (event.key.code == Keyboard::Escape)
+            {
+                m_Window.close();
+            }
         }
 
-        if (event.type == Event::MouseButtonPressed &&
-            event.mouseButton.button == Mouse::Left)
+        // Handle left mouse button
+        if (event.type == Event::MouseButtonPressed)
         {
-            Vector2i mousePos(
-                event.mouseButton.x,
-                event.mouseButton.y);
-
-            for (int i = 0; i < 5; i++)
+            if (event.mouseButton.button == Mouse::Left)
             {
-                int numPoints =
-                    25 + rand() % 26;
+                // Get mouse click position
+                Vector2i mousePosition = Mouse::getPosition(m_Window);
 
-                m_particles.push_back(
-                    Particle(
-                        m_Window,
-                        numPoints,
-                        mousePos));
+                // Create 5 particles
+                for (int i = 0; i < 5; i++)
+                {
+                    int numPoints = 25 + rand() % 26;
+
+                    m_particles.push_back(Particle(m_Window, numPoints, mousePosition));
+                }
             }
         }
     }
 }
-
-void Engine::update(float dtAsSeconds)
-{
-    for (auto it = m_particles.begin();
-         it != m_particles.end();)
+    void Engine::update(float dtAsSeconds)
     {
-        if (it->getTTL() > 0.0f)
+        for (auto particle = m_particles.begin(); particle != m_particles.end(); )
         {
-            it->update(dtAsSeconds);
-
-            ++it;
+            if (particle->getTTL() > 0.0f)
+            {
+                particle->update(dtAsSeconds);
+                particle++;
+            }
+            else
+            {
+               particle = m_particles.erase(particle);
+            }
         }
-        else
+
+    }
+    void Engine::draw()
+    {
+        m_Window.clear();
+
+        for (auto& particle : m_particles)
         {
-            it = m_particles.erase(it);
+            m_Window.draw(particle);
         }
+
+        m_Window.display();
     }
-}
-
-void Engine::draw()
-{
-    m_Window.clear();
-
-    for (auto& particle : m_particles)
-    {
-        m_Window.draw(particle);
-    }
-
-    m_Window.display();
-}
-void Engine::run()
-{
-    Clock clock;
-
-    cout << "Starting Particle unit tests..."
-         << endl;
-
-    Particle p(
-        m_Window,
-        4,
-        {
-            (int)m_Window.getSize().x / 2,
-            (int)m_Window.getSize().y / 2
-        });
-
-    p.unitTests();
-
-    cout << "Unit tests complete. Starting engine..."
-         << endl;
-
-    while(m_Window.isOpen())
-    {
-        float dt =
-            clock.restart().asSeconds();
-
-        input();
-
-        update(dt);
-
-        draw();
-    }
-}
+Engine.cpp
+3 KB
