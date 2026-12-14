@@ -1,63 +1,74 @@
 #include "Matrices.h"
-
-using namespace Matrices;
+#include <stdexcept>
+#include <cmath>
+#include <iostream>
+#include <vector>
+#include <iomanip>
 using namespace std;
-
-Matrix::Matrix(int _rows, int _cols)
+namespace Matrices
 {
-    rows = _rows;
-    cols = _cols;
-
-    a.resize(rows);
-
-    for(int i = 0; i < rows; i++)
+    Matrix::Matrix(int _rows, int _cols)
     {
-        a[i].resize(cols);
+        rows = _rows;
+        cols = _cols;
 
-        for(int j = 0; j < cols; j++)
-        {
-            a[i][j] = 0;
-        }
-    }
-}
-Matrix operator+(const Matrix& a,
-                 const Matrix& b)
-{
-    Matrix c(a.getRows(), a.getCols());
+        a.resize(rows);
 
-    for(int i=0;i<a.getRows();i++)
-    {
-        for(int j=0;j<a.getCols();j++)
+        for (int i = 0; i < rows; i++)
         {
-            c(i,j)=a(i,j)+b(i,j);
+            a[i].resize(cols);
         }
     }
 
-    return c;
-}
-
-Matrix operator*(const Matrix& a,
-                 const Matrix& b)
-{
-    Matrix c(a.getRows(), b.getCols());
-
-    for(int i=0;i<a.getRows();i++)
+    Matrix operator+(const Matrix& a, const Matrix& b)
     {
-        for(int j=0;j<b.getCols();j++)
+        if (a.getRows() != b.getRows() ||
+            a.getCols() != b.getCols())
         {
-            c(i,j)=0;
+            throw runtime_error("Error: dimensions must agree");
+        }
 
-            for(int k=0;k<a.getCols();k++)
+        Matrix c(a.getRows(), a.getCols());
+
+        for (int i = 0; i < a.getRows(); i++)
+        {
+            for (int j = 0; j < a.getCols(); j++)
             {
-                c(i,j)+=
-                    a(i,k)*b(k,j);
+                c(i, j) = a(i, j) + b(i, j);
             }
         }
+
+        return c;
     }
 
-    return c;
-}
-bool operator==(const Matrix& a, const Matrix& b)
+    Matrix operator*(const Matrix& a, const Matrix& b)
+    {
+        if (a.getCols() != b.getRows())
+        {
+            throw runtime_error("Error: dimensions must agree");
+        }
+
+        Matrix c(a.getRows(), b.getCols());
+
+        for (int k = 0; k < b.getCols(); k++)
+        {
+            for (int i = 0; i < a.getRows(); i++)
+            {
+                double sum = 0;
+
+                for (int j = 0; j < a.getCols(); j++)
+                {
+                    sum += a(i, j) * b(j, k);
+                }
+
+                c(i, k) = sum;
+            }
+        }
+
+        return c;
+    }
+
+    bool operator==(const Matrix& a, const Matrix& b)
     {
         if (a.getRows() != b.getRows() ||
             a.getCols() != b.getCols())
@@ -87,7 +98,7 @@ bool operator==(const Matrix& a, const Matrix& b)
     ostream& operator<<(ostream& os, const Matrix& a)
     {
         for (int i = 0; i < a.getRows(); i++)
-           {
+        {
             for (int j = 0; j < a.getCols(); j++)
             {
                 os << setw(10) << " " << a(i, j);
@@ -171,6 +182,5 @@ bool operator==(const Matrix& a, const Matrix& b)
 
 
             }
-          
-
-
+Matrices.cpp
+5 KB
