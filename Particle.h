@@ -37,4 +37,4 @@ void scale(double c);
 ///shift the Particle by (xShift, yShift) coordinates
 ///construct a TranslationMatrix T, add it to m_A
 void translate(double xShift, double yShift);
-}
+};
